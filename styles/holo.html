@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:"Inter Tight",sans-serif;color:#0b1220;
+  background:radial-gradient(800px 600px at 50% 40%,#ffffff,#eef5ff 55%,#d9ebff)}
+#c{position:relative;width:1080px;height:1350px}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.top{position:absolute;top:44px;left:0;right:0;text-align:center}
+.top h2{font-family:"Instrument Serif";font-weight:400;font-size:54px;letter-spacing:-.5px}
+.top h2 i{color:#0a84ff}
+.card{position:absolute;left:170px;top:170px;width:740px;height:1040px;border-radius:40px;padding:16px;transform:rotate(-3deg);
+  background:conic-gradient(from 210deg at 30% 40%,#b8fbe3,#afc9ff,#c9c6ff,#ffd9f3,#fff4c2,#b8fbe3,#76dbd1,#3faaf6,#c9c6ff,#b8fbe3);
+  box-shadow:0 50px 100px rgba(10,80,180,.28),0 10px 20px rgba(10,80,180,.15)}
+.card::after{content:"";position:absolute;inset:0;border-radius:40px;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 18px,rgba(255,255,255,.35) 22px,rgba(255,255,255,0) 30px);mix-blend-mode:overlay}
+.in{height:100%;border-radius:28px;background:#fbfcff;padding:26px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:baseline}
+.nm{font-family:"Instrument Serif";font-size:66px;line-height:1;letter-spacing:-1px}
+.hp{font-weight:800;font-size:22px;color:#0a84ff}
+.hp b{font-size:44px;letter-spacing:-1px}
+.art{margin-top:14px;height:380px;border-radius:20px;position:relative;overflow:hidden;
+  background:radial-gradient(260px 200px at 50% 55%,#ffffff,transparent 70%),conic-gradient(from 0deg at 50% 60%,#3faaf6,#b8fbe3,#c9c6ff,#afc9ff,#76dbd1,#3faaf6);
+  box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #dbe6f5}
+.art .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 55%,rgba(255,255,255,.35) 0 6deg,transparent 6deg 18deg)}
+.art .robot{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:46px;border:6px solid #fff;box-shadow:0 20px 40px rgba(0,60,160,.35)}
+.art .fl{position:absolute;filter:drop-shadow(0 8px 12px rgba(0,40,120,.3))}
+.ty{display:flex;justify-content:space-between;margin:12px 4px 4px;font-size:13px;color:#5b6b80}
+.mv{display:flex;align-items:center;gap:16px;padding:14px 4px;border-bottom:1px solid #e6edf6}
+.mv .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;color:#fff;font-weight:800}
+.mv .t{font-weight:700;font-size:24px}
+.mv .d{font-size:15px;color:#5b6b80;margin-top:2px}
+.mv .n{margin-left:auto;font-family:"Instrument Serif";font-size:50px;line-height:1}
+.ft{margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:13px;color:#5b6b80;padding-top:14px}
+.ft b{display:block;color:#0b1220;font-size:18px;margin-top:4px;font-family:"Inter Tight";letter-spacing:0;text-transform:none}
+.flavor{font-family:"Instrument Serif";font-style:italic;font-size:21px;color:#33425a;margin:12px 4px 0;line-height:1.25}
+.spark{position:absolute;width:26px;height:26px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 6px #7cc4ff)}
+.foot{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:22px;font-weight:600;color:#33425a}
+.foot b{color:#0a84ff}
+</style></head><body><div id="c"></div>
+<script src="data.js"></script><script src="common.js"></script><script src="festive.js"></script>
+<script>
+const moves=[
+  CC&&['#0a84ff','⌘',`Session Swarm`,`${fmt(CC.prompts)} prompts thrown`,fmt(CC.sessions)],
+  W.appSwitches&&perDay&&['#bf5af2','⇥',isWin?'Alt+Tab Flurry':'Cmd+Tab Flurry',`${perDay} switches a day`,fmt(W.appSwitches)],
+  CC&&CC.latePrompts?['#1d2b4f','☾','Midnight Prompt','prompts after 12am',fmt(CC.latePrompts)]
+   :W.lateNightApp&&['#1d2b4f','☾','Night Shift',`${W.lateNightApp.name} after midnight`,fmt(W.lateNightApp.count)],
+  W.desktop&&W.desktop.screenshots>=5&&['#ff9f0a','◫','Screenshot Hoard',`chaos level ${W.desktop.chaosScore}/10`,fmt(W.desktop.screenshots)],
+].filter(Boolean);
+// top up to 4 moves from whatever else was collected
+[['dev','#0a84ff','>_','Terminal Marathon'],['tabs','#3faaf6','▦','Tab Stack'],['dl','#76dbd1','↓','Download Pile'],
+ ['dusty','#8f8ae6','◌','Unused Apps'],['nm','#1d2b4f','⬢','node_modules'],['battery','#ff9f0a','⚡','Battery Grind'],['storage','#ff6b6b','⛁','Disk Pressure']]
+ .forEach(([k,c,g,t])=>{const x=STAT[k];if(x&&moves.length<4)moves.push([c,g,t,x.roast||x.l,x.v+(x.u&&x.u.length<4?x.u:'')])});
+const apps=(W.topApps||[]).slice(0,4);
+const pos=[[40,40,-12],[540,50,10],[60,250,8],[560,260,-8]];
+document.getElementById('c').innerHTML=`
+${FESTIVE.snow({n:50,color:'#a9d3ff',op:.9,flakes:8})}${FESTIVE.lights({y:-4,sag:14,n:26})}${FESTIVE.band({x:0,y:700,w:1080,h:64})}
+<div class="top"><h2>your ${OSWORD} <i>wrapped</i> ${W.year}</h2><div class="mono" style="font-size:14px;color:#5b6b80;margin-top:6px">you pulled a holo · ${W.days?W.days+' days of':''} real data</div></div>
+<div class="card"><div class="in">
+  <div class="hd"><div class="nm">${P.label}</div>${W.screenHours?`<div class="hp"><b>${fmt(W.screenHours)}</b> hrs</div>`:""}</div>
+  <div class="art"><div class="rays"></div>
+    ${apps.map((a,i)=>`<div class="fl" style="left:${pos[i][0]}px;top:${pos[i][1]}px;transform:rotate(${pos[i][2]}deg)">${appIcon(a,74)}</div>`).join('')}
+    <img class="robot" src="${LOGO}"></div>
+  <div class="ty mono"><span>${W.devHours||CC?'terminal':W.openTabs?'browser':'desktop'}-type · ${W.lateNightApp?'nocturnal':'diurnal'}</span><span>vovy collectible no. ${String(W.days||1).padStart(3,'0')}/${W.year||''}</span></div>
+  ${moves.map(([c,g,t,d,n])=>`<div class="mv"><div class="ic" style="background:${c}">${g}</div><div><div class="t">${t}</div><div class="d">${d}</div></div><div class="n">${n}</div></div>`).join('')}
+  <div class="flavor">"${P.reason}. ${topApp?`spends most days inside ${topApp.name.toLowerCase()}, ${topApp.hours} hours of it.`:''}"</div>
+  ${FIXES[0]?`<div class="mv" style="border:0;background:linear-gradient(90deg,#e6f2ff,#f3efff);border-radius:16px;padding:12px 16px;margin-top:10px"><img src="${LOGO}" width="46" height="46" style="border-radius:12px"><div><div class="t" style="font-size:21px">Vovy Assist</div><div class="d">${FIXES.slice(0,2).join(' · ')}</div></div></div>`:''}
+  <div class="ft mono">
+    <div>weakness<b>${S?`storage, ${S.usedPct}% full`:'—'}</b></div>
+    <div>resists<b>${W.uptimeDays?`restarts (${W.uptimeDays}d)`:'—'}</b></div>
+    <div>evolves with<b style="color:#0a84ff">vovy</b></div>
+  </div>
+</div></div>
+${[[120,260],[930,320],[880,1120],[140,1000],[960,700]].map(([x,y])=>`<div class="spark" style="left:${x}px;top:${y}px"></div>`).join('')}
+${FESTIVE.bow({x:880,y:196,size:150,rot:12})}
+<div class="foot">pull yours at <b>vovy.ai/wrapped</b></div>`;
+</script></body></html>
