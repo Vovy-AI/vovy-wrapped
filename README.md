@@ -1,14 +1,20 @@
-# Vovy · Your Mac Wrapped
+# Vovy · Your Mac (or PC) Wrapped
 
-A year-in-review card for your Mac, made from how you actually use it: your top apps, app switches, open tabs, screenshots, storage left and coding sessions, plus a few light roasts.
+A year-in-review card for your computer, made from how you actually use it: your top apps, app switches, open tabs, screenshots, storage left and coding sessions, plus a few light roasts.
 
-It runs on your Mac. **Nothing is uploaded.** Read the code before you run it. It is about 500 lines of Python standard library and one shell script.
+It runs on your computer. **Nothing is uploaded.** Read the code before you run it: one collector and one launcher per platform.
 
+**Mac** (Terminal):
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Vovy-AI/vovy-wrapped/main/wrapped.sh | bash
 ```
 
-The script asks what you want to leave out. Then it draws three cards and opens a page where you pick the one you want to share:
+**Windows** (PowerShell, no admin needed):
+```powershell
+irm https://raw.githubusercontent.com/Vovy-AI/vovy-wrapped/main/wrapped.ps1 | iex
+```
+
+The script asks what you want to leave out. Then it draws three cards, saves them to your Downloads folder, and opens a page where you pick the one to share:
 
 | Minimal | About This Mac | Holo Card |
 |---|---|---|
@@ -37,6 +43,26 @@ curl -fsSL https://raw.githubusercontent.com/Vovy-AI/vovy-wrapped/main/wrapped.s
 
 Other flags: `--yes` (skip the question), `--no-open`.
 
+On Windows, set the same options as environment variables first:
+
+```powershell
+$env:VW_EXCLUDE="browser,night"; irm https://raw.githubusercontent.com/Vovy-AI/vovy-wrapped/main/wrapped.ps1 | iex
+```
+
+### Windows sources
+
+Windows has no Screen Time, so `collect.ps1` uses what Windows already keeps for your account:
+
+| category | Windows source |
+|---|---|
+| `apps` | UserAssist in your registry (focus time and focus count per app, kept since your Windows profile was created) |
+| `browser` | Firefox session file for tabs; Chrome / Edge / Brave / Vivaldi / Firefox history counts, read with Windows' built-in SQLite (`winsqlite3.dll`) |
+| `files` | item lists of Downloads, Desktop, Pictures\Screenshots and Videos\Captures |
+| `system` | system drive space, last boot time, battery cycle count, installed-programs list, `node_modules` in common code folders |
+| `coding` | the same Claude Code / Codex counts as on Mac, plus hours in terminals and editors |
+
+On Windows, "hours" cover the time since your profile was created, not a fixed window. Chrome and Edge tab counts are not available yet. "Never opened" downloads only appear if Windows tracks file access times.
+
 ## What it never does
 
 - It never uploads anything. The only network requests are downloading these files and the cards' Google Fonts.
@@ -45,19 +71,21 @@ Other flags: `--yes` (skip the question), `--no-open`.
 
 Everything the card knows is in `~/vovy-wrapped/data.json`. The picker page also shows it under "Everything this card knows about you".
 
-## Permissions
+## Permissions (Mac)
 
 Screen Time data (`apps`) needs **Full Disk Access** for your terminal app: System Settings → Privacy & Security → Full Disk Access. Without it, the card is drawn from the other categories. If Chrome is open, macOS asks once whether the terminal may count its tabs. You can say no.
 
-The cards are rendered with Chrome, Brave, Edge or Arc in headless mode. Without one of them you still get the live cards, and you can screenshot those.
+The cards are rendered with Chrome, Brave, Edge or Arc in headless mode (on Windows, Edge, which is always installed). Without one of them you still get the live cards, and you can screenshot those.
 
 ## Files
 
 ```
-wrapped.sh        entry point: fetch, ask, collect, render, open the picker
-collect.py        the collector (stdlib only, runs with /usr/bin/python3)
+wrapped.sh        Mac entry point: fetch, ask, collect, render, save to Downloads, open the picker
+collect.py        Mac collector (stdlib only, runs with /usr/bin/python3)
+wrapped.ps1       Windows entry point, same steps (renders with Edge)
+collect.ps1       Windows collector (Windows PowerShell 5.1+, no admin)
 picker.html       choose-your-card page
-styles/           the three card designs (+ desktop-pc.html for the coming Windows version)
+styles/           the three card designs (desktop-mac.html / desktop-pc.html per platform)
 fixtures/         sample data used for development and the README images
 dev/render.sh     render all styles against a fixture: dev/render.sh fixtures/mac-designer.json
 ```

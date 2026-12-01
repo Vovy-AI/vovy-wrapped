@@ -57,7 +57,7 @@ document.getElementById('c').innerHTML=`
 ${FESTIVE.snow({n:50,color:'#a9d3ff',op:.9,flakes:8})}${FESTIVE.lights({y:-4,sag:14,n:26})}${FESTIVE.band({x:0,y:700,w:1080,h:64})}
 <div class="top"><h2>your ${OSWORD} <i>wrapped</i> ${W.year}</h2><div class="mono" style="font-size:14px;color:#5b6b80;margin-top:6px">you pulled a holo · ${W.days?W.days+' days of':''} real data</div></div>
 <div class="card"><div class="in">
-  <div class="hd"><div class="nm">${P.label}</div>${W.screenHours?`<div class="hp"><b>${fmt(W.screenHours)}</b> hrs</div>`:""}</div>
+  <div class="hd"><div class="nm" style="${LONG?'font-size:52px':''}">${P.label}</div>${W.screenHours?`<div class="hp"><b>${fmt(W.screenHours)}</b> hrs</div>`:""}</div>
   <div class="art"><div class="rays"></div>
     ${apps.map((a,i)=>`<div class="fl" style="left:${pos[i][0]}px;top:${pos[i][1]}px;transform:rotate(${pos[i][2]}deg)">${appIcon(a,74)}</div>`).join('')}
     <img class="robot" src="${LOGO}"></div>

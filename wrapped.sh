@@ -99,10 +99,13 @@ else
   echo "  ${d}no Chrome-based browser found, so the cards stay as live pages you can screenshot.${r}"
 fi
 cp "$OUT/picker.html" "$OUT/index.html"
+# put the images in Downloads, ready to share
+DL="$HOME/Downloads"; COPIED=0
+if [ -d "$DL" ]; then for p in "$OUT"/vovy-wrapped-*.png; do [ -f "$p" ] && cp "$p" "$DL/" && COPIED=$((COPIED+1)); done; fi
 
 echo
 echo "  ${b}✓ done.${r} pick the one you like: ${c}$OUT/index.html${r}"
-ls "$OUT"/vovy-wrapped-*.png 2>/dev/null | sed "s|^|    |" || true
+[ "$COPIED" -gt 0 ] && echo "  ${d}your $COPIED cards are also in ~/Downloads${r}"
 [ -n "$EXCLUDE" ] && echo "  ${d}left out: $EXCLUDE${r}"
 echo "  ${d}the raw numbers are in $OUT/data.json${r}"
 echo

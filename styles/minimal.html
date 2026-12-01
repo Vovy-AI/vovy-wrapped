@@ -42,7 +42,7 @@ document.getElementById('c').innerHTML=`
  ${FESTIVE.snow({n:46,color:'#bcdcff',op:.9,flakes:7})}${FESTIVE.lights({y:-4,sag:14,n:26})}
  <div class="hd"><h1>your ${OSWORD}<br><span>wrapped</span> ${W.year||new Date().getFullYear()}</h1><img src="${LOGO}"></div>
  ${tile(60,220,960,300,wavy,'#0a84ff',`<div class="lab" style="margin:0 0 10px;opacity:.8">you are a</div>
-    <div style="font-weight:900;font-size:96px;letter-spacing:-4px;line-height:.9">${P.label}</div>
+    <div style="font-weight:900;font-size:${LONG?74:96}px;letter-spacing:-4px;line-height:.9;white-space:nowrap">${P.label}</div>
     <div style="font-size:24px;font-weight:600;margin-top:14px;opacity:.9">${P.reason}</div>`,'#fff')}
  ${A?tile(60,556,470,300,stamp,'#e6f2ff',num(A,120)):''}
  ${B?tile(550,556,470,300,ticket,'#0b1f3a',num(B,120,'color:#7cc4ff'),'#fff'):''}

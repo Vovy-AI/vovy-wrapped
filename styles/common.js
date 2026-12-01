@@ -10,6 +10,7 @@ const topApp = (W.topApps || [])[0];
 const CC = W.claudeCode;
 const S = W.storage;
 const P = W.personality || { label: 'The Steady One', reason: 'balanced, focused, slightly suspicious' };
+const LONG = P.label.length > 15;
 const perDay = W.days && W.appSwitches ? Math.round(W.appSwitches / W.days) : 0;
 const DAYS = W.days ? `${W.days} days` : 'this year';
 const appIcon = (a, size = 64, extra = '') => a && a.icon
@@ -27,7 +28,7 @@ add('night', W.lateNightApp, W.lateNightApp && { v: fmt(W.lateNightApp.count), u
 add('cc', CC && CC.sessions, CC && { v: fmt(CC.sessions), u: '', l: 'Claude Code sessions', app: W.devApp, glyph: '⌘', roast: `${fmt(CC.prompts)} prompts` });
 add('dev', W.devHours >= 10, { v: fmt(W.devHours), u: 'hrs', l: 'in the terminal', app: W.devApp, glyph: '>_', roast: 'touch grass.exe not found' });
 add('tabs', W.openTabs >= 30, { v: fmt(W.openTabs), u: '', l: 'tabs open', glyph: '▦', roast: 'none of them will be read' });
-add('shots', W.desktop && W.desktop.screenshots >= 5, W.desktop && { v: fmt(W.desktop.screenshots), u: '', l: 'screenshots on desktop', glyph: '▣', roast: 'a museum of things you meant to send' });
+add('shots', W.desktop && W.desktop.screenshots >= 5, W.desktop && { v: fmt(W.desktop.screenshots), u: '', l: isWin ? 'screenshots saved' : 'screenshots on desktop', glyph: '▣', roast: 'a museum of things you meant to send' });
 add('dl', W.downloads && W.downloads.unopenedGB >= 1, W.downloads && { v: W.downloads.unopenedGB, u: 'GB', l: 'downloads never opened', glyph: '↓', roast: 'hoarding, but digital' });
 add('storage', S, S && { v: S.freeGB, u: 'GB left', l: `of ${fmt(S.totalGB)} GB`, glyph: '⛁', roast: storageRoast });
 add('uptime', W.uptimeDays >= 7, { v: W.uptimeDays, u: 'days', l: 'since a restart', glyph: '↻', roast: 'it is fine. everything is fine' });

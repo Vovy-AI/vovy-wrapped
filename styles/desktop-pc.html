@@ -69,7 +69,7 @@ ${FESTIVE.snow({n:60,op:.85,flakes:8})}${FESTIVE.lights({y:-6,sag:16,n:24})}
    ${navs.map(([g,t,on])=>`<div class="i ${on?'on':''}"><span style="width:22px;text-align:center">${g}</span>${t}</div>`).join('')}</div>
   <div class="pg">
    <div class="crumb">System <span>›</span> About your year</div>
-   <div class="card hero"><img src="${LOGO}"><div><div class="k">your ${DEVICE}, ${W.year} edition</div><h1>${P.label}</h1><div class="rs">${P.reason}</div></div></div>
+   <div class="card hero"><img src="${LOGO}"><div><div class="k">your ${DEVICE}, ${W.year} edition</div><h1 style="${LONG?'font-size:60px;white-space:nowrap':''}">${P.label}</h1><div class="rs">${P.reason}</div></div></div>
    <div class="grid">${cells.map(c=>`<div class="card">${c.app?ico(c.app,60):glyph(c.glyph||'•')}<div><div class="n">${c.v}<small>${c.u}</small></div><div class="l">${c.l}</div></div></div>`).join('')}</div>
    ${S?`<div class="card sto"><div class="h"><span style="font-size:22px;font-weight:600">Local Disk (C:)</span>
      <span class="n" style="font-size:52px">${S.freeGB} GB <small>free of ${fmt(S.totalGB)}</small></span></div><div class="bar"><div style="width:${S.usedPct}%"></div></div>

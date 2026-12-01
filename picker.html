@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>your mac wrapped · vovy</title>
+<title>your wrapped · vovy</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -32,8 +32,8 @@ pre{font:13px/1.5 "JetBrains Mono",monospace;margin-top:12px;white-space:pre-wra
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0b1f3a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.2s}
 @media(max-width:980px){.grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<header><img src="cards/vovy.png"><h1>your mac <span>wrapped</span></h1></header>
-<div class="sub">Three styles, same numbers. Save the one you like and share it.</div>
+<header><img src="cards/vovy.png"><h1>your <span id="os" style="color:inherit">mac</span> <span>wrapped</span></h1></header>
+<div class="sub">Three styles, same numbers. All three are already in your Downloads folder, ready to share.</div>
 <div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
 <div class="cta"><p>Vovy is an AI that uses your computer for you. It can <b id="fx">run your builds, catch you up on messages, and clean up your disk</b>.</p>
@@ -45,6 +45,7 @@ pre{font:13px/1.5 "JetBrains Mono",monospace;margin-top:12px;white-space:pre-wra
 <script src="data.js"></script>
 <script>
 const W = window.W || {};
+document.getElementById('os').textContent = W.os === 'windows' ? 'pc' : 'mac';
 const CATS = ['apps', 'browser', 'files', 'system', 'coding', 'night'];
 const ex = new Set(W.excluded || []);
 document.getElementById('chips').innerHTML = CATS.map(c => `<span class="chip ${ex.has(c) ? 'off' : ''}">${c}</span>`).join('');
